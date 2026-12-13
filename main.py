@@ -14,6 +14,13 @@ def main():
             "entry line must be a single line of 1-160 characters, got "
             f"{len(line)} characters"
         )
+    # The judge's first criterion is one exact number: refuse a line
+    # carrying a second dollar figure (e.g. a stray "$50k" in the reason).
+    if line.count("$") != 1:
+        raise SystemExit(
+            "entry line must carry exactly one dollar figure, got "
+            f"{line.count('$')} '$' signs"
+        )
     try:
         out_dir = "/output"
         os.makedirs(out_dir, exist_ok=True)
